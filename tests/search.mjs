@@ -5,7 +5,7 @@ import { site, services, cases } from '../src/site-data.mjs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const sitemap = read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-assert.equal(new Set(urls).size, 34);
+assert.equal(new Set(urls).size, 37);
 const images = new Set([...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(m => m[1]));
 for (const project of cases) {
   for (const picture of [project.cover, project.story]) {

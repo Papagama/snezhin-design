@@ -17,18 +17,32 @@ function renderField(f) {
   }
   return `${f.contact ? '<div class="brief-contact-heading"><h3>Как с вами связаться?</h3><p id="brief-contact-note">Укажите имя и хотя бы один контакт: телефон, Telegram или email.</p><p id="contacts-error" class="brief-error" hidden></p></div>' : ''}${control}`;
 }
-export function briefBody(telegram) {
-  return `<link rel="stylesheet" href="/brief.css?v=20260909"><div class="shell brief-page">
+export function briefBody(email) {
+  return `<link rel="stylesheet" href="/brief.css?v=20261220-local"><div class="shell brief-page">
     <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><span>Бриф</span></nav>
-    <header class="brief-intro"><h1>Расскажите о вашем проекте</h1><p>Ответьте на несколько вопросов – я изучу задачу и смогу точнее предложить формат сайта, объём работ, сроки и стоимость.</p><p class="brief-time">Обычно заполнение занимает 3–5 минут.</p></header>
-    <form id="project-brief" novalidate hidden>
+    <header class="brief-intro"><h1>Расскажите о вашем проекте</h1><p>Здесь вы подготовите текст письма. Ответы остаются на устройстве, пока вы сами не отправите письмо из своей почты. После перезагрузки страницы ответы могут пропасть.</p><p class="brief-time">Обычно заполнение занимает 3–5 минут.</p><p class="brief-hint">Указывайте только свои контакты. Не добавляйте чужие данные, пароли, реквизиты карт, документы и сведения о здоровье. <a href="/privacy.html" target="_blank" rel="noopener">Как обрабатываются данные</a></p></header>
+    <p id="old-draft" hidden>На устройстве остался черновик прежней версии. Он не загружается в форму. <button type="button" id="forget-draft">Удалить старый черновик</button></p>
+    <form id="project-brief" novalidate autocomplete="off" hidden>
       <div class="brief-progress"><span id="brief-progress-label" aria-live="polite">Шаг 1 из 7</span><progress id="brief-progress" value="1" max="7" aria-labelledby="brief-progress-label">1 из 7</progress></div>
       <p class="brief-hint" id="brief-required-note">* Обязательные поля. Остальные можно пропустить.</p>
-      ${briefSteps.map((step,i) => `<section class="brief-step" data-step="${i}" aria-labelledby="brief-step-${i}"${i ? ' hidden' : ''}><h2 id="brief-step-${i}" tabindex="-1">${esc(step.title)}</h2>${step.fields.map(renderField).join('')}${i === 6 ? `<div class="brief-field"><div class="brief-consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"><label for="consent">Я согласен на обработку персональных данных и принимаю <a href="/privacy.html" target="_blank" rel="noopener">Политику конфиденциальности</a>.</label></div><p id="consent-error" class="brief-error" hidden></p></div>` : ''}</section>`).join('')}
-      <div id="brief-send-error" class="brief-send-error" role="alert" hidden><p>Не удалось отправить бриф. Попробуйте ещё раз или свяжитесь со мной напрямую.</p><a href="${esc(telegram)}" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>
-      <div class="brief-actions"><button type="button" class="button" id="brief-back" hidden>Назад</button><button type="button" class="button button--ink" id="brief-next">Далее <span aria-hidden="true">→</span></button><button type="submit" class="button button--ink" id="brief-submit" hidden>Получить предварительную оценку</button></div>
+      ${briefSteps.map((step,i) => `<section class="brief-step" data-step="${i}" aria-labelledby="brief-step-${i}"${i ? ' hidden' : ''}><h2 id="brief-step-${i}" tabindex="-1">${esc(step.title)}</h2>${step.fields.map(renderField).join('')}${i === 6 ? `<div class="brief-field"><p class="brief-hint">Прочитайте <a href="/privacy.html" target="_blank" rel="noopener">политику обработки данных</a>. Текст согласия будет отдельным блоком в письме. Для вопроса без брифа можно <a href="/contact.html" target="_blank" rel="noopener">написать напрямую</a>.</p><div class="brief-consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"><label for="consent">Даю <a href="/consent.html" target="_blank" rel="noopener">согласие на обработку моих персональных данных</a> для ответа и оценки проекта.</label></div><p id="consent-error" class="brief-error" hidden></p></div>` : ''}</section>`).join('')}
+      <div class="brief-actions"><button type="button" class="button" id="brief-back" hidden>Назад</button><button type="button" class="button button--ink" id="brief-next">Далее <span aria-hidden="true">→</span></button><button type="submit" class="button button--ink" id="brief-submit" hidden>Подготовить письмо</button></div>
     </form>
-    <section id="brief-success" class="brief-success" hidden aria-labelledby="brief-success-title"><h2 id="brief-success-title" tabindex="-1">Спасибо! Бриф отправлен</h2><p>Я изучу ваши ответы и свяжусь с вами, чтобы обсудить проект.</p><a class="button button--ink" href="/">Вернуться на главную</a></section>
-    <noscript><p>Для пошагового брифа включите JavaScript в браузере или <a href="${esc(telegram)}">напишите мне в Telegram</a>.</p></noscript>
-  </div><script id="brief-schema" type="application/json">${JSON.stringify(briefSteps).replace(/</g,'\\u003c')}</script><script src="/config.js"></script><script type="module" src="/brief.js?v=20260909"></script>`;
+    <section id="brief-success" class="brief-success" hidden aria-labelledby="brief-success-title">
+      <h2 id="brief-success-title" tabindex="-1">Письмо готово к отправке</h2>
+      <p>Бриф ещё не отправлен. Скопируйте текст, вставьте его в письмо и отправьте на <strong>${esc(email)}</strong>. Можно использовать любую почту.</p>
+      <label for="brief-preview">Текст письма и отдельное согласие</label>
+      <textarea id="brief-preview" rows="12" readonly spellcheck="false"></textarea>
+      <div class="brief-actions">
+        <button type="button" id="brief-copy" class="button button--ink">Скопировать текст</button>
+        <a class="button" href="mailto:${esc(email)}?subject=Бриф" target="_blank" rel="noreferrer">Открыть почту ↗</a>
+      </div>
+      <p role="status" id="copy-result"></p>
+      <div class="brief-actions">
+        <button type="button" class="button" id="brief-edit">Изменить ответы</button>
+        <button type="button" class="button" id="brief-clear">Очистить форму</button>
+      </div>
+    </section>
+    <noscript><p>Для брифа включите JavaScript или напишите на ${esc(email)}. <a href="/privacy.html">Политика обработки данных</a></p></noscript>
+  </div><script id="brief-schema" type="application/json">${JSON.stringify(briefSteps).replace(/</g,'\\u003c')}</script><script type="module" src="/brief.js?v=20261220-local"></script>`;
 }

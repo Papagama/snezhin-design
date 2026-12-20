@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Обо мне – веб-дизайнер Кирилл Снежин</title>
   <meta name="description" content="Кирилл Снежин, веб-дизайнер и frontend-разработчик: путь от рекламного колледжа к сайтам, самостоятельное обучение, фотография и подход к работе.">
@@ -24,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20261220-intro">
+  <link rel="stylesheet" href="/site.css?v=20261220-legal">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://design.kirill-verstak.ru/#kirill","name":"Кирилл Снежин","url":"https://design.kirill-verstak.ru/about.html","image":"https://design.kirill-verstak.ru/assets/profile/kirill-snezhin.png","workLocation":{"@type":"City","name":"Калининград"},"jobTitle":"Веб-дизайнер и frontend-разработчик","email":"snezhin.design@mail.ru","sameAs":["https://t.me/SnezhinKirill","https://vk.ru/papagama"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://design.kirill-verstak.ru/"},{"@type":"ListItem","position":2,"name":"Обо мне","item":"https://design.kirill-verstak.ru/about.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://design.kirill-verstak.ru/about.html#page","url":"https://design.kirill-verstak.ru/about.html","name":"Обо мне – веб-дизайнер Кирилл Снежин","description":"Кирилл Снежин, веб-дизайнер и frontend-разработчик: путь от рекламного колледжа к сайтам, самостоятельное обучение, фотография и подход к работе.","inLanguage":"ru-RU","isPartOf":{"@id":"https://design.kirill-verstak.ru/#website"},"author":{"@type":"Person","@id":"https://design.kirill-verstak.ru/#kirill","name":"Кирилл Снежин","url":"https://design.kirill-verstak.ru/about.html"},"mainEntity":{"@type":"Person","@id":"https://design.kirill-verstak.ru/#kirill","name":"Кирилл Снежин","url":"https://design.kirill-verstak.ru/about.html"}}</script>
@@ -81,8 +83,12 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 snezhin.design</span>
-        <a href="/privacy.html">Обработка данных</a>
-        <span>Сделано Кириллом. Иногда переделано несколько раз.</span>
+        <nav class="legal-nav" aria-label="Правовые документы">
+          <a href="/privacy.html">Политика обработки данных</a>
+          <a href="/consent.html">Согласие</a>
+          <a href="/cookies.html">Файлы cookie</a>
+          <a href="/terms.html">Условия и контакты</a>
+        </nav>
       </div>
     </div>
   </footer>

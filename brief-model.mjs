@@ -1,5 +1,3 @@
-export const DRAFT_KEY = 'snezhin-brief-v1';
-export const DRAFT_TTL = 7 * 24 * 60 * 60 * 1000;
 export function cleanAnswers(steps, raw = {}) {
   const answers = {};
   for (const f of steps.flatMap(s => s.fields)) {
@@ -25,7 +23,7 @@ export function validateStep(step, answers, consent = false, last = false) {
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = 'Проверьте email. Например: name@example.com.';
     if (phone.trim() && (!/^\+?[\d\s()\-]+$/.test(phone.trim()) || !/^\d{7,15}$/.test(phone.replace(/\D/g,'')))) errors.phone = 'Укажите телефон с кодом страны: от 7 до 15 цифр.';
     if (telegram.trim() && !/^(?:@|(?:https?:\/\/)?t\.me\/)?[A-Za-z][A-Za-z0-9_]{3,31}\/?$/.test(telegram.trim())) errors.telegram = 'Укажите имя пользователя: @username или t.me/username.';
-    if (!consent) errors.consent = 'Для отправки нужно согласие на обработку данных.';
+    if (!consent) errors.consent = 'Чтобы подготовить письмо с брифом, подтвердите согласие.';
   }
   return errors;
 }
@@ -37,15 +35,9 @@ export function formatBrief(steps, answers) {
       const other = (Array.isArray(v) ? v.includes('Другое') : v === 'Другое') ? answers[`${f.id}Other`]?.trim() : '';
       return `${f.label}\n${selected || 'Не указано'}${other ? `: ${other}` : ''}`;
     })
-  ]), '', 'Согласие на обработку персональных данных: получено', 'Политика: https://design.kirill-verstak.ru/privacy.html', 'Источник: https://design.kirill-verstak.ru/brief/'].join('\n\n');
-}
-export function readDraft(storage, steps, now = Date.now()) {
-  try {
-    const draft = JSON.parse(storage.getItem(DRAFT_KEY));
-    if (!draft) return null;
-    if (!Number.isFinite(draft.expiresAt) || draft.expiresAt <= now || draft.expiresAt > now + DRAFT_TTL || !draft.answers || typeof draft.answers !== 'object') {
-      storage.removeItem(DRAFT_KEY); return null;
-    }
-    return { answers: cleanAnswers(steps, draft.answers), expiresAt: draft.expiresAt };
-  } catch { try { storage.removeItem(DRAFT_KEY); } catch {} return null; }
+  ]), '', 'ОТДЕЛЬНОЕ СОГЛАСИЕ НА ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ',
+    'Даю согласие Кириллу Снежину на обработку указанных мной имени, контактов и сведений о проекте для ответа и предварительной оценки проекта на условиях https://design.kirill-verstak.ru/consent.html (редакция 20.12.2026).',
+    'Отзыв согласия по почте snezhin.design@mail.ru. Согласие не распространяется на рекламу и публикацию.',
+    'Письмо подготовлено на устройстве ' + new Date().toISOString()
+  ].join('\n\n');
 }

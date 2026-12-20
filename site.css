@@ -897,3 +897,15 @@ em { letter-spacing: .065em; }
 @keyframes lift { from { opacity: 0; transform: translateY(24px); } }
 @keyframes mark-in { from { opacity: 0; transform: scale(.4) rotate(-90deg); } }
 @keyframes settle { from { transform: scale(1.06); } }
+
+.legal-nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.legal-page { overflow-wrap: anywhere; }
+.legal-page h1 { font-size: clamp(2rem, 5.4vw, 5rem); line-height: 1.07; }
+.legal-page section { margin-top: 2.75rem; max-width: 70ch; }
+.legal-page section p { font-size: 1.05rem; line-height: 1.7; margin: 1rem 0; }
+.legal-page .eyebrow { margin-top: 2rem; }
+.external-screen { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .legal-nav { flex-direction: column; align-items: flex-start; }
+  .legal-page section { margin-left: 0; }
+}

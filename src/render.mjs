@@ -1,3 +1,4 @@
+import { documents } from './legal.mjs';
 import { site, navigation, expertise, processSteps, services, cases, servicePages, getCase } from './site-data.mjs';
 import { articles } from './articles.mjs';
 import { notes } from './notes.mjs';
@@ -94,7 +95,9 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
     }
   }
   return `
-  <meta charset="utf-8">${path === '/' ? '\n  <meta name="google-site-verification" content="OHXdnCuQW6tcKF3T_FyKwuHzHn4lkDO1jxazyLt1jjM" />' : ''}
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'none'">${path === '/' ? '\n  <meta name="google-site-verification" content="OHXdnCuQW6tcKF3T_FyKwuHzHn4lkDO1jxazyLt1jjM" />' : ''}
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -117,7 +120,7 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20261220-intro">
+  <link rel="stylesheet" href="/site.css?v=20261220-legal">
   ${schemas.filter(Boolean).map(item => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   <script src="/site.js?v=20261220-intro" defer></script>`;
 };
@@ -166,8 +169,12 @@ const footer = () => `
       </div>
       <div class="footer-bottom">
         <span>© ${site.year} ${site.name}</span>
-        <a href="/privacy.html">Обработка данных</a>
-        <span>Сделано Кириллом. Иногда переделано несколько раз.</span>
+        <nav class="legal-nav" aria-label="Правовые документы">
+          <a href="/privacy.html">Политика обработки данных</a>
+          <a href="/consent.html">Согласие</a>
+          <a href="/cookies.html">Файлы cookie</a>
+          <a href="/terms.html">Условия и контакты</a>
+        </nav>
       </div>
     </div>
   </footer>`;
@@ -376,7 +383,7 @@ export const renderCase = (item, index) => {
       <section class="case-section case-section--dark" id="research"><div class="shell">${indexLine('03', 'Как устроена страница', true)}<div class="case-copy case-copy--light"><h2>${esc(item.headings.research)}</h2><div class="principle-list">${item.research.map((text, itemIndex) => `<article><span class="mono">0${itemIndex + 1}</span><p>${text}</p></article>`).join('')}</div></div></div></section>
       <section class="case-section shell" id="solution">${indexLine('04', 'Что я пробовал')}<div class="case-copy"><div class="case-author-heading"><h2>${esc(item.headings.solution)}</h2>${marginNote(item.authorNote)}</div><p class="lead-copy">${item.solution}</p><div class="architecture"><h3>Что есть на сайте</h3><ol>${item.architecture.map((label, itemIndex) => `<li><span class="mono">${String(itemIndex + 1).padStart(2, '0')}</span>${label}</li>`).join('')}</ol></div></div></section>
       <section class="case-section case-system" id="system"><div class="shell">${indexLine('05', 'Визуальная система')}<div class="system-grid"><div><h2>Типографика</h2><p>${item.visual.typography}</p></div><div><h2>Компоненты</h2><p>${item.visual.components}</p></div><div><h2>Палитра</h2><div class="swatches">${item.visual.colors.map(color => `<span style="--swatch:${color}"><i></i><small class="mono">${color}</small></span>`).join('')}</div></div></div></div></section>
-      <section class="case-section shell shell--wide" id="screens">${indexLine('06', 'Ключевые экраны')}<div class="screen-list">${item.screens.map((screen, itemIndex) => `<figure data-reveal><div class="screen-frame">${image(screen)}</div><figcaption><span class="mono">${String(itemIndex + 1).padStart(2, '0')}</span><div><h3>${screen.title}</h3><p>${screen.caption}</p></div></figcaption></figure>`).join('')}</div></section>
+      <section class="case-section shell shell--wide" id="screens">${indexLine('06', 'Ключевые экраны')}<div class="screen-list">${item.screens.map((screen, itemIndex) => `<figure data-reveal><div class="screen-frame">${screen.src.startsWith('https://') ? `<a class="text-link external-screen" href="${esc(screen.src)}" target="_blank" rel="noreferrer">Открыть фото «${esc(screen.title)}» на papagama.github.io ↗</a>` : image(screen)}</div><figcaption><span class="mono">${String(itemIndex + 1).padStart(2, '0')}</span><div><h3>${screen.title}</h3><p>${screen.caption}</p></div></figcaption></figure>`).join('')}</div></section>
       <section class="case-section shell"><div class="case-copy split-copy"><div><p class="eyebrow">Responsive</p><h2>Один сценарий на разных экранах</h2></div><p>${item.responsive}</p></div><div class="tech-row">${item.technologies.map(tech => `<span>${tech}</span>`).join('')}</div></section>
       <section class="case-section case-result" id="result"><div class="shell">${indexLine('07', 'Результат', true)}<div class="case-copy case-copy--light"><h2>Что создано</h2><ul class="result-list">${item.result.map(text => `<li>${text}</li>`).join('')}</ul><a class="button button--paper" href="${item.liveUrl}" target="_blank" rel="noopener">${item.status === 'concept' ? 'Посмотреть концепт' : 'Открыть проект'} <span aria-hidden="true">↗</span></a></div></div></section>
       ${renderProjectTestimonial(item)}<nav class="case-pagination shell" aria-label="Навигация по кейсам"><a href="/portfolio/${previous.slug}/"><span class="mono">← Предыдущий</span><strong>${previous.title}</strong></a><a href="/portfolio/${next.slug}/"><span class="mono">Следующий →</span><strong>${next.title}</strong></a></nav>
@@ -573,7 +580,7 @@ export const renderContact = () => {
         <p class="eyebrow">Для первого сообщения</p><h2 id="contact-brief-title">Пары предложений хватит.</h2>
         <p>Например: «У меня небольшая мастерская. Хочу показать работы и дать людям возможность написать. Пока не знаю, какой сайт нужен».</p><p>Если сайт уже есть, пришлите ссылку и расскажите, что в нём не устраивает. Сначала спрошу о задаче, посетителях и сроках. После этого смогу предложить формат и оценить работу.</p>
         <div class="button-group"><a class="button button--accent" href="${emailHref()}">Написать письмо <span aria-hidden="true">↗</span></a><a class="text-link" href="${site.telegram}" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a></div>
-        <p class="form-note">Отвечаю сам. <a href="/privacy.html">Как обрабатываются обращения</a>.</p>
+        <p class="form-note">Самозанятый Кирилл Снежин. Почта и мессенджеры откроются во внешнем сервисе. <a href="/privacy.html">Как обрабатываются обращения</a>.</p>
       </section>
       <aside class="direct-contact"><p class="eyebrow">Где меня найти</p><h2>Почта или мессенджер.</h2><a href="${emailHref()}">${site.email} <span aria-hidden="true">↗</span></a><a href="${site.telegram}" target="_blank" rel="noopener">Telegram: ${site.telegramLabel} <span aria-hidden="true">↗</span></a><a href="${site.vk}" target="_blank" rel="noopener">VK: papagama <span aria-hidden="true">↗</span></a><p>Выберите, где вам удобнее переписываться. Написать можно и с вопросом о работе из портфолио.</p><dl><div><dt>Где работаю</dt><dd>Калининград / удалённо</dd></div><div><dt>Чем занимаюсь</dt><dd>Веб-дизайн и разработка сайтов</dd></div></dl></aside>
     </section>`;
@@ -587,16 +594,20 @@ export const renderContact = () => {
 export const renderBrief = () => shell({
   title: 'Бриф на создание сайта — Кирилл Снежин',
   description: 'Заполните короткий бриф на создание сайта. Я изучу задачу, предложу подходящий формат, примерные сроки и стоимость проекта.',
-  path: '/brief/', current: '', body: briefBody(site.telegram), bodyClass: 'brief-page-body', schema: breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Бриф', href: '/brief/' }])
+  path: '/brief/', current: '', body: briefBody(site.email), bodyClass: 'brief-page-body', schema: breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Бриф', href: '/brief/' }])
 });
 
-export const renderPrivacy = () => {
-  const body = `
-    <article class="legal-page shell"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><span>Обработка данных</span></nav>${indexLine('Legal', 'Информация об обработке данных')}<h1>Обработка персональных данных</h1><p class="lead-copy">Актуально на 9 сентября 2026 года. Сайт не использует аналитику и рекламные cookie. При добровольной отправке брифа данные передаются в сервис Formspree для доставки обращения оператору.</p><section><h2>Оператор и связь</h2><p>Оператор — Кирилл Снежин. По вопросам, связанным с обращениями и персональными данными, можно написать на <a href="${emailHref()}">${site.email}</a>.</p></section><section><h2>Какие данные могут обрабатываться</h2><p>В брифе или добровольном сообщении могут быть указаны имя, контакты и описание проекта. Не отправляйте пароли, платёжные данные, документы, медицинскую информацию и иные чувствительные сведения.</p></section><section><h2>Цель и основание</h2><p>Данные используются только для ответа, обсуждения возможного проекта и дальнейшей переписки по нему. Для рассылок, передачи данных третьим лицам или публикации обращений сайт их не использует.</p></section><section><h2>Сторонние сервисы и технические данные</h2><p>Бриф передаётся в Formspree как техническому обработчику формы; его правила обработки данных действуют отдельно. Черновик брифа хранится только в браузере посетителя до 7 дней и удаляется после успешной отправки. Переход по ссылке на почту, Telegram или VK открывает выбранный вами внешний сервис. Статический хостинг может вести технические журналы запросов, включая IP-адрес и сведения браузера.</p></section><section><h2>Права и срок хранения</h2><p>Вы можете запросить сведения об обращении, уточнение или удаление данных, написав на <a href="${emailHref()}">${site.email}</a>. Обращения хранятся не дольше, чем это необходимо для ответа и дальнейшей рабочей переписки, если более длительный срок не требуется законом.</p></section><section><h2>Что требуется подтвердить владельцу</h2><p>Для окончательной юридической проверки нужно подтвердить статус оператора, почтовый адрес для обращений, место хранения переписки и технических журналов, а также применимость требований конкретной юрисдикции. Эта страница описывает фактическую схему сайта, но не заменяет консультацию юриста.</p></section></article>`;
-  return shell({
-    title: 'Обработка персональных данных — snezhin.design', description: 'Информация об обработке персональных данных и технических данных посетителей snezhin.design.',
-    path: '/privacy.html', current: 'privacy', body, schema: breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Обработка данных', href: '/privacy.html' }])
-  });
+export const renderLegal = key => {
+  const { title, description, intro, sections } = documents[key];
+  const path = `/${key}.html`;
+  const body = `<article class="legal-page shell">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><span>Документы</span></nav>
+    <p class="eyebrow">Редакция от 20 декабря 2026 года</p>
+    <h1>${esc(title)}</h1><p class="lead-copy">${esc(intro)}</p>
+    ${sections.map(([heading, ...paragraphs]) => `<section><h2>${esc(heading)}</h2>${paragraphs.map(p => `<p>${p}</p>`).join('')}</section>`).join('')}
+  </article>`;
+  return shell({ title: title + ' | snezhin.design', description, path, current: 'legal', body,
+    schema: breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: title, href: path }]) });
 };
 
 export const render404 = () => compactDashes(`<!doctype html><html lang="ru"><head>${pageHead({ title: 'Страница не найдена — snezhin.design', description: 'Запрошенная страница не найдена.', path: '/404.html', robots: 'noindex, follow' })}</head><body class="not-found-page">${header('')}<main id="main"><section class="not-found shell"><div class="not-found__copy">${indexLine('404', 'Страница не найдена')}<h1>Кажется, эта<br><em>страница ушла.</em></h1><p>Возможно, адрес изменился или в ссылке опечатка. Можно вернуться на главную, посмотреть работы или начать с короткого брифа.</p><div class="not-found__actions"><a class="button button--accent" href="/">На главную <span aria-hidden="true">↗</span></a><a class="text-link" href="/portfolio.html">Посмотреть работы <span aria-hidden="true">→</span></a><a class="text-link" href="/brief/">Заполнить бриф <span aria-hidden="true">→</span></a></div></div><p class="not-found__number" aria-hidden="true">404</p></section></main>${footer()}</body></html>`);
