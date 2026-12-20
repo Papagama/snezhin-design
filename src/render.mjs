@@ -1,3 +1,4 @@
+import { starMark } from './star-mark.mjs';
 import { documents } from './legal.mjs';
 import { site, navigation, expertise, processSteps, services, cases, servicePages, getCase } from './site-data.mjs';
 import { articles } from './articles.mjs';
@@ -120,7 +121,7 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20261220-legal${path === '/' ? '-cta' : ''}">
+  <link rel="stylesheet" href="/site.css?v=20261220-legal${path === '/' ? '-star3d' : ''}">
   ${schemas.filter(Boolean).map(item => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   <script src="/site.js?v=20261220-intro" defer></script>`;
 };
@@ -258,9 +259,8 @@ const faqSchema = faqs => ({
 
 export const renderHome = () => {
   const featured = cases.slice(0, 4);
-  const mark = '<svg class="hero-mark" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 -78V78 M-78 0H78 M-55 -55L55 55 M55 -55L-55 55" stroke="currentColor" stroke-width="22"/></svg>';
   const body = `
-    <div class="site-intro" aria-hidden="true"><div>${mark}<span>snezhin.design</span></div></div>
+    <div class="site-intro" aria-hidden="true"><div>${starMark('intro')}<span>snezhin.design</span></div></div>
     <script>
       try {
         if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('snezhin-intro')) {
@@ -271,7 +271,7 @@ export const renderHome = () => {
     </script>
     <section class="home-hero shell">
       <div class="hero-topline"><p class="eyebrow">Дизайн и разработка сайтов для малого бизнеса</p><span>Калининград · Удалённо по России</span></div>
-      <h1><span>Ваши услуги.</span> <em>Глазами клиента.</em>${mark}</h1>
+      <h1><span>Ваши услуги.</span> <em>Глазами клиента.</em>${starMark('hero')}</h1>
       <div class="hero-introduction">
         <figure class="hero-portrait">${image(portrait, { eager: true })}<figcaption><strong>Кирилл Снежин</strong><span>Дизайн и разработка</span></figcaption></figure>
         <p class="hero-copy">Делаю сайты, где клиент может посмотреть ваши работы, узнать цену и записаться с телефона. Беру на себя структуру, дизайн и разработку.</p>

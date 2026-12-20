@@ -863,7 +863,7 @@ em { letter-spacing: .065em; }
 .home-hero h1 { position: relative; }
 .home-hero h1 > span, .home-hero h1 > em { display: block; }
 .home-hero h1 > em { font-size: .92em; letter-spacing: -.04em; }
-.hero-mark { position: absolute; top: .07em; right: 2%; width: 1.7em; color: var(--orange); }
+.hero-mark { position: absolute; top: .07em; right: 2%; width: 1.7em; color: var(--accent); }
 .hero-bottomline .text-link { font: 500 .9rem var(--sans); }
 @media (max-width: 760px) {
   .home-hero h1 { font-size: 10vw; }
@@ -887,7 +887,7 @@ em { letter-spacing: .065em; }
   .introducing .hero-introduction { animation: lift 240ms 820ms both; }
   .project-view { pointer-events: none; transition: transform 180ms ease-out, background 180ms; }
   .hero-mark { transition: transform 240ms ease-out; }
-  .home-hero h1:hover .hero-mark { transform: rotate(22.5deg); }
+  .home-hero h1:hover .hero-mark { transform: perspective(600px) rotateY(-12deg) rotateX(8deg) rotate(16deg); }
   .project-card.is-visible .project-image img { animation: settle 240ms ease-out; }
   .project-card.is-visible .project-meta, .final-cta.is-stacked .shell { animation: lift 240ms ease-out; }
   .service-row strong { display: inline-block; transition: transform 200ms ease-out; }
