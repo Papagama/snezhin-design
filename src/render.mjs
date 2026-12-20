@@ -120,7 +120,7 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20261220-legal">
+  <link rel="stylesheet" href="/site.css?v=20261220-legal${path === '/' ? '-cta' : ''}">
   ${schemas.filter(Boolean).map(item => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   <script src="/site.js?v=20261220-intro" defer></script>`;
 };
@@ -275,7 +275,7 @@ export const renderHome = () => {
       <div class="hero-introduction">
         <figure class="hero-portrait">${image(portrait, { eager: true })}<figcaption><strong>Кирилл Снежин</strong><span>Дизайн и разработка</span></figcaption></figure>
         <p class="hero-copy">Делаю сайты, где клиент может посмотреть ваши работы, узнать цену и записаться с телефона. Беру на себя структуру, дизайн и разработку.</p>
-        <div class="hero-actions"><a class="button button--accent" href="/brief/">Узнать стоимость <span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">Смотреть работы <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-actions"><a class="button button--accent" href="/brief/">Узнать стоимость <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="text-link" href="#projects">Смотреть работы <span aria-hidden="true">↓</span></a></div>
       </div>
       <div class="hero-bottomline"><a class="text-link" href="${services[0].href}">Лендинг · ${services[0].price} · ${services[0].time}</a><a class="text-link" href="#services">Все услуги и цены ↓</a></div>
     </section>

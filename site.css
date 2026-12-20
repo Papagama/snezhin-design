@@ -485,8 +485,8 @@ em { letter-spacing: .065em; }
 .hero-portrait strong { font-size: .95rem; color: var(--ink); font-weight: 500; }
 .hero-copy { max-width: 440px; margin: 0; font-size: 1.075rem; line-height: 1.6; }
 .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
-.hero-actions .button { width: 100%; white-space: nowrap; background: var(--orange); border-color: var(--orange); color: #25231e; }
-.hero-actions .button:hover { background: #f78255; border-color: #f78255; }
+.hero-actions .button { width: 100%; white-space: nowrap; background: var(--accent); border-color: var(--accent); color: #fff; }
+.hero-actions .button:is(:hover, :focus-visible) { background: #993719; border-color: #993719; }
 .hero-actions .text-link { align-self: center; font-size: .82rem; }
 .hero-bottomline { margin-top: auto; min-height: 64px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .7rem; }
 .hero-bottomline i { padding-inline: .65rem; font-style: normal; color: #a29d90; }
