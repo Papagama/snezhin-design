@@ -102,6 +102,14 @@ export const services = [
   }
 ];
 
+const casePhoto = (name, alt) => ({
+  src: `/assets/cases/editorial/${name}.webp`,
+  small: `/assets/cases/editorial/${name}-768.webp`,
+  width: 1536,
+  height: 1024,
+  alt
+});
+
 export const cases = [
   {
     "slug": "waypoint",
@@ -122,12 +130,8 @@ export const cases = [
     "liveUrl": "https://papagama.github.io/waypoint-outdoor-store/",
     "serviceHref": "/ecommerce/",
     "summary": "Магазин снаряжения для походов. Большие пейзажи, светлый каталог, выбор комплекта и корзина.",
-    "cover": {
-      "src": "/assets/cases/waypoint-preview.png",
-      "width": 1672,
-      "height": 941,
-      "alt": "Outdoor-сцена из концепта интернет-магазина WAYPOINT"
-    },
+    "cover": casePhoto('waypoint', 'Турист в красной куртке над бирюзовым горным озером'),
+    "story": casePhoto('waypoint-story', 'Рассвет над озером через открытый вход палатки'),
     "screens": [
       {
         "src": "/assets/cases/waypoint-cover.png",
@@ -212,12 +216,8 @@ export const cases = [
     "liveUrl": "https://papagama.github.io/ambersoul/",
     "serviceHref": "/landing-page/",
     "summary": "Сайт об украшениях из янтаря. Сначала знакомство с материалом, его светом и фактурой, затем коллекция.",
-    "cover": {
-      "src": "/assets/cases/amber-soul-cover.png",
-      "width": 1536,
-      "height": 1024,
-      "alt": "Концепт сайта ювелирного бренда AMBER SOUL"
-    },
+    "cover": casePhoto('amber-soul', 'Солнце просвечивает сквозь янтарную серьгу в золотой оправе'),
+    "story": casePhoto('amber-soul-story', 'Янтарная подвеска на мокром камне у моря'),
     "screens": [
       {
         "src": "/assets/cases/amber-soul-process.png",
@@ -292,12 +292,8 @@ export const cases = [
     "liveUrl": "https://papagama.github.io/aero-x1-showroom/",
     "serviceHref": "/landing-page/",
     "summary": "Презентация медиахаба: форма устройства, детали корпуса, подключения и примеры использования.",
-    "cover": {
-      "src": "/assets/cases/aero-x1-cover.png",
-      "width": 1536,
-      "height": 1024,
-      "alt": "Премиальный медиахаб AERO X1 на тёмном фоне"
-    },
+    "cover": casePhoto('aero-x1', 'Серебристый медиахаб с чёрной стеклянной крышкой в синем свете'),
+    "story": casePhoto('aero-x1-story', 'Крупный план вентиляционной решётки и скруглённого края медиахаба'),
     "screens": [
       {
         "src": "/assets/cases/aero-x1-engineering.png",
@@ -372,12 +368,8 @@ export const cases = [
     "liveUrl": "https://papagama.github.io/pulse/",
     "serviceHref": "/landing-page/",
     "summary": "Лендинг тренировочного зала. Можно выбрать свой темп и познакомиться с пространством без обещаний быстрого преображения.",
-    "cover": {
-      "src": "https://papagama.github.io/pulse/assets/group-training.png",
-      "width": 1600,
-      "height": 900,
-      "alt": "Группа спортсменов отдыхает после совместной тренировки"
-    },
+    "cover": casePhoto('pulse', 'Спортсменка тренируется с канатами в зале'),
+    "story": casePhoto('pulse-story', 'Облако магнезии между ладонями спортсмена перед подходом'),
     "screens": [
       {
         "src": "https://papagama.github.io/pulse/assets/hero-training.png",
@@ -453,12 +445,8 @@ export const cases = [
     "liveUrl": "https://papagama.github.io/melnik/",
     "serviceHref": "/landing-page/",
     "summary": "История вымышленной пивоварни. Страница ведёт от зерна и мельницы к варке и дегустационному набору.",
-    "cover": {
-      "src": "/assets/cases/melnik-cover.png",
-      "width": 1536,
-      "height": 1024,
-      "alt": "Бутылка и бокал пива в концепте бренда MELNIK"
-    },
+    "cover": casePhoto('melnik', 'Тёмная бутылка и бокал золотистого пива рядом с хмелем'),
+    "story": casePhoto('melnik-story', 'Золотистое зерно сыплется из мешка в медный чан'),
     "screens": [
       {
         "src": "/assets/cases/melnik-hero.png",

@@ -143,7 +143,7 @@ ${footer()}
 
 const indexLine = (number, label, light = false) => `<p class="index-line${light ? ' index-line--light' : ''}"><span class="section-number">${esc(number)}</span>${esc(label)}</p>`;
 
-const image = (item, { eager = false, className = '' } = {}) => `<img${className ? ` class="${className}"` : ''} src="${item.src}"${/^\/assets\/(cases|profile)\/.+\.png$/.test(item.src) ? ` srcset="${item.src.replace(/\.png$/, '.webp')}"` : ''} alt="${esc(item.alt)}" width="${item.width}" height="${item.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+const image = (item, { eager = false, className = '', sizes = '100vw' } = {}) => `<img${className ? ` class="${className}"` : ''} src="${item.src}"${item.small ? ` srcset="${item.small} 768w, ${item.src} 1536w" sizes="${sizes}"` : /^\/assets\/(cases|profile)\/.+\.png$/.test(item.src) ? ` srcset="${item.src.replace(/\.png$/, '.webp')}"` : ''} alt="${esc(item.alt)}" width="${item.width}" height="${item.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 
 const portrait = {
   src: '/assets/profile/kirill-snezhin.png',
@@ -168,7 +168,7 @@ const noteList = () => `<div class="note-list">${notes.map((note, index) => `<ar
 const caseCard = (item, index, variant = '') => `
   <article class="project-card${variant ? ` project-card--${variant}` : ''}" data-reveal>
     <a class="project-image" href="/portfolio/${item.slug}/" aria-label="Открыть кейс ${esc(item.title)}">
-      ${image(item.cover, { eager: index < 1 })}
+      ${image(item.cover, { eager: index < 1, sizes: '(max-width: 760px) 100vw, (max-width: 1440px) 60vw, 860px' })}
       <span class="project-view" aria-hidden="true">↗</span>
     </a>
     <div class="project-meta">
@@ -325,7 +325,7 @@ export const renderCase = (item, index) => {
         <div class="case-actions"><a class="button button--accent" href="${item.liveUrl}" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a><a class="text-link" href="${item.serviceHref}">Связанная услуга</a></div>
         <dl class="case-facts"><div><dt>Тип</dt><dd>${item.type}</dd></div><div><dt>Год</dt><dd>${item.year}</dd></div><div><dt>Роль</dt><dd>${item.role}</dd></div><div><dt>Статус</dt><dd>${esc(projectStatusLabels[item.status])}</dd></div></dl>
       </header>
-      <figure class="case-cover shell shell--wide">${image(item.cover, { eager: true })}<figcaption>Главный визуальный кадр проекта ${item.title}</figcaption></figure>
+      <figure class="case-cover shell shell--wide">${image(item.story, { eager: true })}<figcaption>${esc(item.story.alt)} · ИИ-визуализация для ${item.title}</figcaption></figure>
       <nav class="case-route" aria-label="Разделы кейса" data-case-route><div class="shell"><a href="#overview">Контекст</a><a href="#challenge">Задача</a><a href="#research">Логика</a><a href="#solution">Решение</a><a href="#system">Система</a><a href="#screens">Экраны</a><a href="#result">Результат</a></div></nav>
 
       <section class="case-section shell" id="overview">${indexLine('01', 'О проекте')}<div class="case-copy"><h2>Что я здесь пробую</h2><p class="lead-copy">${item.overview}</p></div></section>
