@@ -101,7 +101,7 @@ h1 em, h2 em, h3 em, blockquote em { color: var(--accent); font-family: var(--ac
 .projects-stack { margin-top: 2.5rem; }
 
 .service-rows { margin-top: 3rem; border-top: 1px solid var(--line-dark); }
-.service-row { min-height: 142px; display: grid; grid-template-columns: 1fr 6fr 3fr auto; align-items: center; gap: 1.5rem; border-bottom: 1px solid var(--line-dark); color: var(--white); transition: background-color .2s ease, padding .2s ease; }
+.service-row { min-height: 142px; display: grid; grid-template-columns: 1fr 6fr 3fr auto; align-items: center; gap: 1.5rem; border-bottom: 1px solid var(--line-dark); color: var(--white); transition: background-color .2s ease; }
 .service-row:hover { background: color-mix(in srgb, var(--blue) 72%, var(--dark)); padding-inline: 1rem; }
 .service-row:nth-child(3n):hover { background: color-mix(in srgb, var(--lime) 34%, var(--dark)); }
 .service-index { color: #bdc0b6; }
@@ -435,7 +435,6 @@ h1 em, h2 em, h3 em, blockquote em { color: var(--accent); font-family: var(--ac
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-reveal], .js [data-stack-reveal] .shell { opacity: 1; transform: none; }
-  .home-hero h1 em[data-typewriter].is-typing::after { display: none; }
 }
 
 /* Portfolio edition: an author-led typographic opening and an asymmetric archive. */
@@ -479,9 +478,6 @@ em { letter-spacing: .065em; }
 .hero-topline .eyebrow { letter-spacing: .015em; }
 .home-hero h1 { max-width: none; margin: clamp(3rem, 5.8vw, 5.5rem) 0 clamp(2.5rem, 4.8vw, 4.5rem); font-size: clamp(3.4rem, 7.5vw, 7.1rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.09; }
 .home-hero h1 em { font-size: .64em; letter-spacing: .07em; }
-.home-hero h1 em[data-typewriter] { position: relative; }
-.home-hero h1 em[data-typewriter].is-typing::after { content: ""; display: inline-block; width: .075em; height: .86em; margin-left: .12em; vertical-align: -.08em; background: currentColor; animation: typewriter-caret .8s steps(1, end) infinite; }
-@keyframes typewriter-caret { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
 .hero-introduction { display: grid; grid-template-columns: 3fr 4.3fr 2.4fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-bottom: 3rem; }
 .hero-portrait { display: flex; align-items: center; gap: 1rem; min-width: 0; min-height: 0; aspect-ratio: auto; margin: 0; }
 .hero-portrait img { width: 80px; height: 96px; flex-shrink: 0; object-fit: cover; border-radius: 2px; }
@@ -861,3 +857,43 @@ em { letter-spacing: .065em; }
   .blog-jump-links { margin-top: 1.5rem; gap: .25rem 1.5rem; }
   .final-cta h2 { font-size: clamp(2.2rem, 9vw, 3.4rem); }
 }
+
+/* Home — the opening mark returns beside the headline. */
+.site-intro { display: none; }
+.home-hero h1 { position: relative; }
+.home-hero h1 > span, .home-hero h1 > em { display: block; }
+.home-hero h1 > em { font-size: .92em; letter-spacing: -.04em; }
+.hero-mark { position: absolute; top: .07em; right: 2%; width: 1.7em; color: var(--orange); }
+.hero-bottomline .text-link { font: 500 .9rem var(--sans); }
+@media (max-width: 760px) {
+  .home-hero h1 { font-size: 10vw; }
+  .hero-mark { width: .92em; right: 1%; }
+  .hero-bottomline { flex-wrap: wrap; gap: 0 1rem; padding-block: .5rem; }
+  .hero-bottomline .text-link { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .introducing .site-intro {
+    display: grid; position: fixed; inset: 0; z-index: 9999; place-items: center;
+    background: var(--ink); color: var(--paper); pointer-events: none;
+    animation: curtain 240ms 540ms cubic-bezier(.76,0,.24,1) forwards;
+  }
+  .site-intro div { display: flex; align-items: center; gap: .28em; overflow: hidden;
+    font: 500 min(10vw, 100px)/1.25 var(--sans); letter-spacing: -.06em; }
+  .site-intro .hero-mark { position: static; width: .88em; animation: mark-in 240ms both; }
+  .site-intro span { animation: lift 240ms 130ms both; }
+  .introducing .home-hero h1 > span { animation: lift 240ms 620ms both; }
+  .introducing .home-hero h1 > em { animation: lift 240ms 690ms both; }
+  .introducing .home-hero .hero-mark { animation: mark-in 240ms 760ms both; }
+  .introducing .hero-introduction { animation: lift 240ms 820ms both; }
+  .project-view { pointer-events: none; transition: transform 180ms ease-out, background 180ms; }
+  .hero-mark { transition: transform 240ms ease-out; }
+  .home-hero h1:hover .hero-mark { transform: rotate(22.5deg); }
+  .project-card.is-visible .project-image img { animation: settle 240ms ease-out; }
+  .project-card.is-visible .project-meta, .final-cta.is-stacked .shell { animation: lift 240ms ease-out; }
+  .service-row strong { display: inline-block; transition: transform 200ms ease-out; }
+  .service-row:is(:hover,:focus-visible) strong { transform: translateX(8px); }
+}
+@keyframes curtain { to { transform: translateY(-101%); visibility: hidden; } }
+@keyframes lift { from { opacity: 0; transform: translateY(24px); } }
+@keyframes mark-in { from { opacity: 0; transform: scale(.4) rotate(-90deg); } }
+@keyframes settle { from { transform: scale(1.06); } }

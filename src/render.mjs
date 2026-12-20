@@ -74,9 +74,9 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20260909-webmail">
+  <link rel="stylesheet" href="/site.css?v=20261220-intro">
   ${schemas.filter(Boolean).map(item => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
-  <script src="/site.js?v=20260909-webmail" defer></script>`;
+  <script src="/site.js?v=20261220-intro" defer></script>`;
 };
 
 const header = current => `
@@ -208,42 +208,56 @@ const faqSchema = faqs => ({
 
 export const renderHome = () => {
   const featured = cases.slice(0, 4);
+  const mark = '<svg class="hero-mark" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 -78V78 M-78 0H78 M-55 -55L55 55 M55 -55L-55 55" stroke="currentColor" stroke-width="22"/></svg>';
   const body = `
+    <div class="site-intro" aria-hidden="true"><div>${mark}<span>snezhin.design</span></div></div>
+    <script>
+      try {
+        if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('snezhin-intro')) {
+          sessionStorage.setItem('snezhin-intro', '1');
+          document.body.classList.add('introducing');
+        }
+      } catch {}
+    </script>
     <section class="home-hero shell">
-      <div class="hero-topline"><p class="eyebrow">Дизайн, структура и разработка</p><span>Калининград · Работаю удалённо</span></div>
-      <h1>Я Кирилл.<br><em data-typewriter>Придумываю и собираю сайты.</em></h1>
+      <div class="hero-topline"><p class="eyebrow">Дизайн и разработка сайтов для малого бизнеса</p><span>Калининград · Работаю удалённо</span></div>
+      <h1><span>Ваши услуги.</span> <em>Глазами клиента.</em>${mark}</h1>
       <div class="hero-introduction">
         <figure class="hero-portrait">${image(portrait, { eager: true })}<figcaption><strong>Кирилл Снежин</strong><span>Дизайн и разработка</span></figcaption></figure>
-        <p class="hero-copy">Люблю, когда всё складывается: текст, фотографии, шрифт. Делаю сайты спокойными и понятными, но почти всегда оставляю место для небольшой необычной детали.</p>
-        <div class="hero-actions"><a class="button button--accent" href="${emailHref('Идея для сайта')}">Напишите мне <span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">Смотреть работы <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-copy">Делаю сайты, где клиент может посмотреть ваши работы, узнать цену и записаться с телефона. Беру на себя структуру, дизайн и разработку.</p>
+        <div class="hero-actions"><a class="button button--accent" href="/brief/">Узнать стоимость <span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">Смотреть работы <span aria-hidden="true">↓</span></a></div>
       </div>
-      <div class="hero-bottomline"><span>Веб-дизайн <i aria-hidden="true">/</i> UX/UI <i aria-hidden="true">/</i> Разработка</span><span>Портфолио — ${site.year}</span></div>
+      <div class="hero-bottomline"><a class="text-link" href="${services[0].href}">Лендинг · ${services[0].price} · ${services[0].time}</a><a class="text-link" href="#services">Все услуги и цены ↓</a></div>
     </section>
 
     <section class="section shell selected-work" id="projects">
       ${indexLine('01', 'Работы')}
-      <div class="section-heading"><h2>Пробую разное.<br><em>Вот что получается.</em></h2><p>Здесь мои концепты сайтов: от магазина снаряжения до истории янтаря. На них я пробую разные стили, композиции и способы рассказать о продукте.</p></div>
+      <div class="section-heading"><h2>Как клиент<br><em>выбирает.</em></h2><p>Перед первой тренировкой хочется увидеть зал. Перед покупкой украшения хочется рассмотреть камень вблизи. В этих авторских концептах показываю, как отвечать на такие вопросы через дизайн.</p></div>
       <div class="projects-editorial">${featured.map((item, index) => caseCard(item, index, index === 0 ? 'wide' : index === 3 ? 'tall' : '')).join('')}</div>
       <div class="section-action"><a class="text-link text-link--large" href="/portfolio.html">Все проекты <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <section class="section section--dark">
+    <section class="section section--dark" id="services">
       <div class="shell">
         ${indexLine('02', 'Услуги и ориентиры', true)}
-        <div class="section-heading section-heading--light"><h2>Чем могу<br><em>помочь.</em></h2><p>Могу придумать дизайн, собрать готовые макеты или сделать сайт целиком. Цены ниже помогают сориентироваться. Сначала я всё равно спрошу, для чего вам сайт.</p></div>
+        <div class="section-heading section-heading--light"><h2>Какой сайт<br><em>вам подойдёт?</em></h2><p>Для записи на одну услугу часто хватает лендинга. Если у каждого направления свои цены, примеры и условия, лучше дать им отдельные страницы. Ниже указаны стартовые цены. Итоговая смета зависит от состава работ.</p></div>
         ${servicesList()}
         <p class="local-entry-line"><a class="text-link" href="${localPage.path}">Как работаю с бизнесом Калининграда и области</a></p>
       </div>
     </section>
 
     <section class="section shell personal-thoughts" aria-labelledby="thoughts-title">
-      ${indexLine('03', 'Немного от себя')}
-      <div class="thoughts-layout"><div class="thoughts-heading"><h2 id="thoughts-title">Как я смотрю<br>на сайты</h2>${marginNote('Мне интереснее понять, почему автор сделал именно так, чем сразу оценивать чужую работу.')}<a class="text-link" href="/about.html">Ещё немного обо мне <span aria-hidden="true">↗</span></a></div><div class="thoughts-list"><article><h3>Хочется, чтобы было приятно остаться.</h3><p>Мне нравится, когда страница постепенно отвечает на вопросы. Когда есть время рассмотреть фотографию, прочитать мысль и понять, куда идти дальше.</p></article><article><h3>В первой идее ищу потенциал.</h3><p>Я почти никогда не воспринимаю первый вариант как готовый. Обычно интереснее посмотреть, что в нём уже есть и что из этого можно развить.</p></article><article><h3>Не каждая деталь должна удивлять.</h3><p>Люблю аккуратные интерфейсы с небольшой изюминкой. Но если ради неё человеку приходится разбираться, куда нажать, я бы поискал другое решение.</p></article></div></div>
+      ${indexLine('03', 'Сайт услуг')}
+      <div class="thoughts-layout"><div class="thoughts-heading"><h2 id="thoughts-title">Что важно<br>вашему клиенту?</h2>${marginNote('Хорошая подсказка для первого экрана — вопрос, который вам чаще всего задают по телефону.')}<a class="text-link" href="/about.html">Обо мне ↗</a></div><div class="thoughts-list">
+        <article><h3>Вы берётесь за такие задачи?</h3><p>Покажем знакомую ситуацию. Например, мастерской по ремонту мебели стоит рядом с фотографией кресла указать, что именно заменили и сколько заняла работа.</p></article>
+        <article><h3>Во сколько мне это обойдётся?</h3><p>Если одной цены нет, разберём пример расчёта. Клиент увидит, что входит в базовую стоимость и за что придётся доплатить.</p></article>
+        <article><h3>Как договориться о заказе?</h3><p>Рядом с примером ремонта предложим отправить фото для оценки. А для студии с расписанием на этом месте лучше показать свободное время и запись.</p></article>
+      </div></div>
     </section>
 
     <section class="section shell">
       ${indexLine('04', 'Как строится работа')}
-      <div class="section-heading"><h2>Как я собираю<br><em>сайт.</em></h2><p>Обычно двигаюсь так. Иногда возвращаюсь к предыдущему шагу, если новая идея лучше собирает проект целиком.</p></div>
+      <div class="section-heading"><h2>От задачи<br><em>до запуска.</em></h2><p>Сначала решим, что должен сделать посетитель — позвонить, записаться или запросить расчёт. Под это соберём страницу и проверим весь путь на телефоне.</p></div>
       ${processGrid(6)}
       ${marginNote('На этапе референсов у меня обычно уже открыто слишком много вкладок.', 'margin-note--process')}
     </section>
@@ -257,10 +271,10 @@ export const renderHome = () => {
 
     <section class="section shell brief-entry" aria-labelledby="brief-entry-title">
       ${indexLine('06', 'Оценка проекта')}
-      <div class="section-heading"><h2 id="brief-entry-title">Получить оценку<br><em>проекта.</em></h2><p>Ответьте на несколько вопросов – я смогу точнее оценить объём, сроки и стоимость.</p></div>
+      <div class="section-heading"><h2 id="brief-entry-title">Сколько будет стоить<br><em>ваш сайт?</em></h2><p>Расскажите, какие услуги вы оказываете и как сейчас принимаете заказы. По ответам я предложу формат сайта и оценю сроки и стоимость.</p></div>
       <a class="button button--accent" href="/brief/">Заполнить бриф <span aria-hidden="true">↗</span></a>
     </section>
-    ${contactCta()}`;
+    ${contactCta({ title: "Пока без брифа?", text: "Пришлите ссылку на сайт или страницу в соцсетях. Напишите, о чём клиенты спрашивают чаще всего. С этого и начнём.", subject: "Сайт для моих услуг" })}`;
 
   return shell({
     title: 'Веб-дизайнер Кирилл Снежин | Дизайн и разработка сайтов',
@@ -273,7 +287,7 @@ export const renderPortfolio = () => {
   const body = `
     <section class="page-hero shell">
       ${indexLine('01', 'Портфолио / авторские концепты')}
-      <h1>Мои работы.<br><em>Пять разных идей.</em></h1>
+      <h1>Пять сайтов.<br><em>Пять задач.</em></h1>
       <div class="page-hero-copy"><p>Это авторские концепты. В каждом я разбираюсь с отдельной задачей: как показать снаряжение, рассказать об украшениях или познакомить человека с тренировочным залом. Внутри есть экраны и пояснения к ним.</p><a class="button button--ink" href="${emailHref('Вопрос о работе')}">Спросить о работе <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="section shell">
@@ -286,7 +300,7 @@ export const renderPortfolio = () => {
     </div></section>
     <section class="section shell">
       ${indexLine('04', 'Процесс')}
-      <div class="section-heading"><h2>За экранами тоже есть работа.</h2><p>Референсы, первые попытки, пересборка. Важная часть для меня: посмотреть, подходит ли каждая деталь всему сайту.</p></div>
+      <div class="section-heading"><h2>Как я работаю над сайтом.</h2><p>Сначала выясняю, что важно клиенту перед заказом. Затем выстраиваю страницу и проверяю, удобно ли на ней выбрать услугу и связаться с вами.</p></div>
       ${processGrid()}
     </section>
     ${contactCta({ title: 'Что хотите сделать вы?', text: 'Можно прислать ссылку на понравившуюся работу и рассказать о своей идее. Разберёмся, что из этого подойдёт вашей задаче.' })}`;
@@ -346,10 +360,10 @@ export const renderServices = () => {
     ['Что происходит после сообщения?', 'Я задам несколько вопросов и предложу вариант. Если он вам подойдёт, договоримся о составе работы, стоимости и сроках.']
   ];
   const body = `
-    <section class="page-hero shell">${indexLine('01', 'Услуги / дизайн и разработка')}<h1>Какой сайт<br><em>вам нужен?</em></h1><div class="page-hero-copy"><p>Сначала хочу понять задачу. Возможно, достаточно одной страницы. Возможно, нужны каталог и несколько разделов. Ниже есть ориентиры по формату и цене, а точную стоимость обсудим после знакомства.</p><a class="button button--accent" href="${emailHref('Оценка проекта')}">Рассказать о задаче <span aria-hidden="true">↗</span></a></div></section>
+    <section class="page-hero shell">${indexLine('01', 'Услуги / дизайн и разработка')}<h1>Какой сайт<br><em>вам нужен?</em></h1><div class="page-hero-copy"><p>Для рекламы одной услуги подойдёт лендинг. Для нескольких направлений с разными ценами и примерами работ — сайт с отдельными страницами. Здесь указаны стартовые цены и сроки. Точную смету составлю, когда определим объём работ.</p><a class="button button--accent" href="${emailHref('Оценка проекта')}">Рассказать о задаче <span aria-hidden="true">↗</span></a></div></section>
     <section class="section shell">${indexLine('02', 'Направления')} ${servicesList()}<p class="local-entry-line"><a class="text-link" href="${localPage.path}">Работаю с бизнесом в Калининграде и удалённо</a></p></section>
     <section class="section section--dark"><div class="shell">${indexLine('03', 'Формат', true)}<div class="section-heading section-heading--light"><h2>Можно сделать<br>только нужную часть.</h2><p>Если у вас уже есть разработчик или готовые макеты, не нужно начинать заново. Посмотрю, что есть, и предложу, где могу помочь.</p></div><div class="format-grid"><article><span class="mono">A</span><h3>Структура и дизайн</h3><p>Придумаю, что и в каком порядке показать, подготовлю макеты для вашего разработчика.</p></article><article><span class="mono">B</span><h3>Дизайн и разработка</h3><p>Пройду с вами от первой идеи до сайта, который можно открыть в браузере.</p></article><article><span class="mono">C</span><h3>Редизайн</h3><p>Разберусь, что стоит сохранить в нынешнем сайте и что мешает. После этого обновлю нужные части.</p></article></div></div></section>
-    <section class="section shell">${indexLine('04', 'Как работаю')}<div class="section-heading"><h2>От первого вопроса<br>до готового сайта.</h2><p>Мне важно сначала собрать общую идею. Потом можно пробовать детали и постепенно доводить их до результата.</p></div>${processGrid()}</section>
+    <section class="section shell">${indexLine('04', 'Как работаю')}<div class="section-heading"><h2>От первого вопроса<br>до готового сайта.</h2><p>Сначала разберём, откуда приходят клиенты и как они делают заказ. Затем согласуем содержание страниц и дизайн, соберём сайт и проверим его на разных экранах.</p></div>${processGrid()}</section>
     <section class="section shell">${indexLine('05', 'Вопросы')}<div class="section-heading"><h2>До начала проекта.</h2></div>${faqBlock(faqs)}</section>
     ${contactCta({ title: 'Не уверены в формате?', text: 'Это нормально. Расскажите, зачем вам сайт, а я предложу, с чего начать.', subject: 'Вопрос о формате сайта' })}`;
   return shell({

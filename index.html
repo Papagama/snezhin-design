@@ -24,10 +24,10 @@
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20260909-webmail">
+  <link rel="stylesheet" href="/site.css?v=20261220-intro">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://design.kirill-verstak.ru/#website","name":"snezhin.design","url":"https://design.kirill-verstak.ru/","inLanguage":"ru-RU","publisher":{"@id":"https://design.kirill-verstak.ru/#kirill"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://design.kirill-verstak.ru/#kirill","name":"Кирилл Снежин","url":"https://design.kirill-verstak.ru","jobTitle":"Веб-дизайнер и frontend-разработчик","email":"snezhin.design@mail.ru","sameAs":["https://t.me/SnezhinKirill","https://vk.ru/papagama"]}</script>
-  <script src="/site.js?v=20260909-webmail" defer></script>
+  <script src="/site.js?v=20261220-intro" defer></script>
 </head>
 <body class="home-page">
 
@@ -47,20 +47,29 @@
     </div>
   </header>
 <main id="main">
+    <div class="site-intro" aria-hidden="true"><div><svg class="hero-mark" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 -78V78 M-78 0H78 M-55 -55L55 55 M55 -55L-55 55" stroke="currentColor" stroke-width="22"/></svg><span>snezhin.design</span></div></div>
+    <script>
+      try {
+        if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('snezhin-intro')) {
+          sessionStorage.setItem('snezhin-intro', '1');
+          document.body.classList.add('introducing');
+        }
+      } catch {}
+    </script>
     <section class="home-hero shell">
-      <div class="hero-topline"><p class="eyebrow">Дизайн, структура и разработка</p><span>Калининград · Работаю удалённо</span></div>
-      <h1>Я Кирилл.<br><em data-typewriter>Придумываю и собираю сайты.</em></h1>
+      <div class="hero-topline"><p class="eyebrow">Дизайн и разработка сайтов для малого бизнеса</p><span>Калининград · Работаю удалённо</span></div>
+      <h1><span>Ваши услуги.</span> <em>Глазами клиента.</em><svg class="hero-mark" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 -78V78 M-78 0H78 M-55 -55L55 55 M55 -55L-55 55" stroke="currentColor" stroke-width="22"/></svg></h1>
       <div class="hero-introduction">
         <figure class="hero-portrait"><img src="/assets/profile/kirill-snezhin.png" srcset="/assets/profile/kirill-snezhin.webp" alt="Портрет веб-дизайнера Кирилла Снежина" width="1024" height="1024" loading="eager" decoding="async"><figcaption><strong>Кирилл Снежин</strong><span>Дизайн и разработка</span></figcaption></figure>
-        <p class="hero-copy">Люблю, когда всё складывается: текст, фотографии, шрифт. Делаю сайты спокойными и понятными, но почти всегда оставляю место для небольшой необычной детали.</p>
-        <div class="hero-actions"><a class="button button--accent" href="https://e.mail.ru/compose/?to=snezhin.design%40mail.ru&amp;subject=%D0%98%D0%B4%D0%B5%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">Напишите мне <span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">Смотреть работы <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-copy">Делаю сайты, где клиент может посмотреть ваши работы, узнать цену и записаться с телефона. Беру на себя структуру, дизайн и разработку.</p>
+        <div class="hero-actions"><a class="button button--accent" href="/brief/">Узнать стоимость <span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">Смотреть работы <span aria-hidden="true">↓</span></a></div>
       </div>
-      <div class="hero-bottomline"><span>Веб-дизайн <i aria-hidden="true">/</i> UX/UI <i aria-hidden="true">/</i> Разработка</span><span>Портфолио – 2026</span></div>
+      <div class="hero-bottomline"><a class="text-link" href="/landing-page/">Лендинг · от 45 000 ₽ · от 2 недель</a><a class="text-link" href="#services">Все услуги и цены ↓</a></div>
     </section>
 
     <section class="section shell selected-work" id="projects">
       <p class="index-line"><span class="section-number">01</span>Работы</p>
-      <div class="section-heading"><h2>Пробую разное.<br><em>Вот что получается.</em></h2><p>Здесь мои концепты сайтов: от магазина снаряжения до истории янтаря. На них я пробую разные стили, композиции и способы рассказать о продукте.</p></div>
+      <div class="section-heading"><h2>Как клиент<br><em>выбирает.</em></h2><p>Перед первой тренировкой хочется увидеть зал. Перед покупкой украшения хочется рассмотреть камень вблизи. В этих авторских концептах показываю, как отвечать на такие вопросы через дизайн.</p></div>
       <div class="projects-editorial">
   <article class="project-card project-card--wide" data-reveal>
     <a class="project-image" href="/portfolio/waypoint/" aria-label="Открыть кейс WAYPOINT">
@@ -109,21 +118,21 @@
       <div class="section-action"><a class="text-link text-link--large" href="/portfolio.html">Все проекты <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <section class="section section--dark">
+    <section class="section section--dark" id="services">
       <div class="shell">
         <p class="index-line index-line--light"><span class="section-number">02</span>Услуги и ориентиры</p>
-        <div class="section-heading section-heading--light"><h2>Чем могу<br><em>помочь.</em></h2><p>Могу придумать дизайн, собрать готовые макеты или сделать сайт целиком. Цены ниже помогают сориентироваться. Сначала я всё равно спрошу, для чего вам сайт.</p></div>
+        <div class="section-heading section-heading--light"><h2>Какой сайт<br><em>вам подойдёт?</em></h2><p>Для записи на одну услугу часто хватает лендинга. Если у каждого направления свои цены, примеры и условия, лучше дать им отдельные страницы. Ниже указаны стартовые цены. Итоговая смета зависит от состава работ.</p></div>
         <div class="service-rows">
 
     <a class="service-row" href="/landing-page/" data-reveal>
       <span class="mono service-index">01</span>
-      <span><strong>Лендинг</strong><small>Одна страница о продукте, услуге или событии. Помогу понять, что рассказать, придумать дизайн и собрать сайт.</small></span>
+      <span><strong>Лендинг</strong><small>Для одной услуги или акции. На одной странице покажем примеры работ, цену и условия, а рядом разместим кнопку записи или заказа.</small></span>
       <span class="service-cost"><b>от 45 000 ₽</b><small>от 2 недель</small></span>
       <span class="service-arrow" aria-hidden="true">↗</span>
     </a>
     <a class="service-row" href="/corporate-website/" data-reveal>
       <span class="mono service-index">02</span>
-      <span><strong>Корпоративный сайт</strong><small>Несколько страниц для компании: услуги, работы, информация о вас и контакты. Сначала разберёмся, как их связать.</small></span>
+      <span><strong>Корпоративный сайт</strong><small>Для компании с несколькими направлениями. У каждой услуги будет своя страница, которую можно отправить клиенту или использовать в рекламе.</small></span>
       <span class="service-cost"><b>от 90 000 ₽</b><small>от 4 недель</small></span>
       <span class="service-arrow" aria-hidden="true">↗</span>
     </a>
@@ -151,13 +160,17 @@
     </section>
 
     <section class="section shell personal-thoughts" aria-labelledby="thoughts-title">
-      <p class="index-line"><span class="section-number">03</span>Немного от себя</p>
-      <div class="thoughts-layout"><div class="thoughts-heading"><h2 id="thoughts-title">Как я смотрю<br>на сайты</h2><aside class="margin-note " aria-label="Заметка Кирилла"><span class="margin-note__mark" aria-hidden="true">К.</span><p>Мне интереснее понять, почему автор сделал именно так, чем сразу оценивать чужую работу.</p></aside><a class="text-link" href="/about.html">Ещё немного обо мне <span aria-hidden="true">↗</span></a></div><div class="thoughts-list"><article><h3>Хочется, чтобы было приятно остаться.</h3><p>Мне нравится, когда страница постепенно отвечает на вопросы. Когда есть время рассмотреть фотографию, прочитать мысль и понять, куда идти дальше.</p></article><article><h3>В первой идее ищу потенциал.</h3><p>Я почти никогда не воспринимаю первый вариант как готовый. Обычно интереснее посмотреть, что в нём уже есть и что из этого можно развить.</p></article><article><h3>Не каждая деталь должна удивлять.</h3><p>Люблю аккуратные интерфейсы с небольшой изюминкой. Но если ради неё человеку приходится разбираться, куда нажать, я бы поискал другое решение.</p></article></div></div>
+      <p class="index-line"><span class="section-number">03</span>Сайт услуг</p>
+      <div class="thoughts-layout"><div class="thoughts-heading"><h2 id="thoughts-title">Что важно<br>вашему клиенту?</h2><aside class="margin-note " aria-label="Заметка Кирилла"><span class="margin-note__mark" aria-hidden="true">К.</span><p>Хорошая подсказка для первого экрана – вопрос, который вам чаще всего задают по телефону.</p></aside><a class="text-link" href="/about.html">Обо мне ↗</a></div><div class="thoughts-list">
+        <article><h3>Вы берётесь за такие задачи?</h3><p>Покажем знакомую ситуацию. Например, мастерской по ремонту мебели стоит рядом с фотографией кресла указать, что именно заменили и сколько заняла работа.</p></article>
+        <article><h3>Во сколько мне это обойдётся?</h3><p>Если одной цены нет, разберём пример расчёта. Клиент увидит, что входит в базовую стоимость и за что придётся доплатить.</p></article>
+        <article><h3>Как договориться о заказе?</h3><p>Рядом с примером ремонта предложим отправить фото для оценки. А для студии с расписанием на этом месте лучше показать свободное время и запись.</p></article>
+      </div></div>
     </section>
 
     <section class="section shell">
       <p class="index-line"><span class="section-number">04</span>Как строится работа</p>
-      <div class="section-heading"><h2>Как я собираю<br><em>сайт.</em></h2><p>Обычно двигаюсь так. Иногда возвращаюсь к предыдущему шагу, если новая идея лучше собирает проект целиком.</p></div>
+      <div class="section-heading"><h2>От задачи<br><em>до запуска.</em></h2><p>Сначала решим, что должен сделать посетитель – позвонить, записаться или запросить расчёт. Под это соберём страницу и проверим весь путь на телефоне.</p></div>
       <ol class="process-grid">
   <li class="process-step" data-reveal><span class="mono" aria-hidden="true">01</span><h3>Сначала разбираюсь</h3><p>Зачем нужен сайт, кто на него придёт и что человек должен понять. Если подходящий формат пока неясен, начинаем с этих вопросов.</p></li><li class="process-step" data-reveal><span class="mono" aria-hidden="true">02</span><h3>Смотрю вокруг</h3><p>Собираю референсы: где-то интересный свет, где-то шрифт или ритм страницы. Стараюсь понять приём, чтобы использовать его по-своему.</p></li><li class="process-step" data-reveal><span class="mono" aria-hidden="true">03</span><h3>Собираю идею</h3><p>Думаю о сайте целиком. Как будут связаны страницы, текст и изображения, какое настроение у них общее.</p></li><li class="process-step" data-reveal><span class="mono" aria-hidden="true">04</span><h3>Пробую и пересматриваю</h3><p>Собираю первый вариант и смотрю на потенциал. Что уже складывается? Что стоит упростить или попробовать ещё раз?</p></li><li class="process-step" data-reveal><span class="mono" aria-hidden="true">05</span><h3>Довожу до сайта</h3><p>Работаю со шрифтами и деталями, пишу код, проверяю экран телефона, кнопки и ссылки. Если нужно, возвращаюсь к макету.</p></li><li class="process-step" data-reveal><span class="mono" aria-hidden="true">06</span><h3>Смотрю ещё раз</h3><p>Мне важно почувствовать, что всё на своём месте. Затем проверяем готовый сайт и договариваемся о запуске.</p></li>
 </ol>
@@ -173,10 +186,10 @@
 
     <section class="section shell brief-entry" aria-labelledby="brief-entry-title">
       <p class="index-line"><span class="section-number">06</span>Оценка проекта</p>
-      <div class="section-heading"><h2 id="brief-entry-title">Получить оценку<br><em>проекта.</em></h2><p>Ответьте на несколько вопросов – я смогу точнее оценить объём, сроки и стоимость.</p></div>
+      <div class="section-heading"><h2 id="brief-entry-title">Сколько будет стоить<br><em>ваш сайт?</em></h2><p>Расскажите, какие услуги вы оказываете и как сейчас принимаете заказы. По ответам я предложу формат сайта и оценю сроки и стоимость.</p></div>
       <a class="button button--accent" href="/brief/">Заполнить бриф <span aria-hidden="true">↗</span></a>
     </section>
-    <section class="final-cta" data-stack-reveal><div class="shell"><p class="eyebrow eyebrow--light">На связи · Кирилл</p><h2>Можно начать с идеи.</h2><p>Расскажите, что хотите сделать. Сначала разберёмся, нужен ли здесь сайт и какой формат подойдёт.</p><a class="button button--paper" href="https://e.mail.ru/compose/?to=snezhin.design%40mail.ru&amp;subject=%D0%98%D0%B4%D0%B5%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">Напишите мне <span aria-hidden="true">↗</span></a></div></section></main>
+    <section class="final-cta" data-stack-reveal><div class="shell"><p class="eyebrow eyebrow--light">На связи · Кирилл</p><h2>Пока без брифа?</h2><p>Пришлите ссылку на сайт или страницу в соцсетях. Напишите, о чём клиенты спрашивают чаще всего. С этого и начнём.</p><a class="button button--paper" href="https://e.mail.ru/compose/?to=snezhin.design%40mail.ru&amp;subject=%D0%A1%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B8%D1%85%20%D1%83%D1%81%D0%BB%D1%83%D0%B3">Напишите мне <span aria-hidden="true">↗</span></a></div></section></main>
 
   <footer class="site-footer">
     <div class="shell">

@@ -111,27 +111,18 @@ if (routeNav && 'IntersectionObserver' in window) {
   sections.forEach(section => sectionObserver.observe(section));
 }
 
-const typewriterItems = [...document.querySelectorAll('[data-typewriter]')];
-if (typewriterItems.length && !reduceMotion) {
-  typewriterItems.forEach(item => {
-    const text = item.textContent;
-    let index = 0;
-    item.classList.add('is-typing');
-    item.textContent = '';
-
-    const typeNext = () => {
-      item.textContent = text.slice(0, index);
-      index += 1;
-      if (index <= text.length) {
-        window.setTimeout(typeNext, index === 1 ? 180 : 46);
-      } else {
-        item.classList.remove('is-typing');
-        item.classList.add('is-typed');
-      }
-    };
-
-    window.requestAnimationFrame(typeNext);
-  });
+// Finish the opening sequence immediately on interaction.
+if (document.body.classList.contains('introducing')) {
+  const finish = () => {
+    document.body.classList.remove('introducing');
+    for (const event of ['keydown', 'pointerdown', 'wheel', 'pagehide']) {
+      window.removeEventListener(event, finish);
+    }
+  };
+  for (const event of ['keydown', 'pointerdown', 'wheel', 'pagehide']) {
+    window.addEventListener(event, finish, { passive: true });
+  }
+  window.setTimeout(finish, 1300);
 }
 
 const contactForm = document.querySelector('[data-contact-form]');
@@ -143,5 +134,21 @@ if (contactForm) {
   }, true);
   contactForm.addEventListener('input', event => {
     event.target.removeAttribute('aria-invalid');
+  });
+}
+
+// Keep the case link usable by keyboard and touch without a moving pointer.
+if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.project-image').forEach(link => {
+    const arrow = link.querySelector('.project-view');
+    if (!arrow) return;
+    link.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = link.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width - arrow.offsetWidth, event.clientX - rect.left - arrow.offsetWidth / 2));
+      const y = Math.max(0, Math.min(rect.height - arrow.offsetHeight, event.clientY - rect.top - arrow.offsetHeight / 2));
+      arrow.style.transform = `translate(${x - arrow.offsetLeft}px, ${y - arrow.offsetTop}px)`;
+    });
+    link.addEventListener('pointerleave', () => { arrow.style.transform = ''; });
   });
 }
