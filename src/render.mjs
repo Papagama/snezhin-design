@@ -94,7 +94,7 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
     }
   }
   return `
-  <meta charset="utf-8">
+  <meta charset="utf-8">${path === '/' ? '\n  <meta name="google-site-verification" content="OHXdnCuQW6tcKF3T_FyKwuHzHn4lkDO1jxazyLt1jjM" />' : ''}
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
