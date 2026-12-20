@@ -96,12 +96,18 @@ for (const page of pages) {
   await writeFile(resolve(root, page.file), page.html, 'utf8');
 }
 
-const lastModified = '2026-09-07';
+// Only list canonical pages. Omit lastmod unless a reliable per-page revision date is available.
 const sitemapEntries = pages
   .filter(page => page.sitemap !== false)
-  .map(page => `  <url><loc>${site.baseUrl}${page.path}</loc><lastmod>${lastModified}</lastmod><changefreq>${page.path.startsWith('/blog/') ? 'monthly' : 'monthly'}</changefreq><priority>${page.priority}</priority></url>`)
-  .join('\n');
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;
+  .map(page => {
+    const images = [...page.html.matchAll(/<img[^>]* src="(\/assets\/cases\/editorial\/[^"]+)"/g)]
+      .map(match => match[1]);
+    const gallery = [...new Set(images)].map(src =>
+      `<image:image><image:loc>${site.baseUrl}${src}</image:loc></image:image>`
+    ).join('');
+    return `  <url><loc>${site.baseUrl}${page.path}</loc>${gallery}</url>`;
+  }).join('\n');
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries}\n</urlset>\n`;
 await writeFile(resolve(root, 'sitemap.xml'), sitemap, 'utf8');
 
 const robots = `User-agent: *\nAllow: /\nDisallow: /legacy-admin.html\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`;

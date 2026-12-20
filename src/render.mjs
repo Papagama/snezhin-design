@@ -41,15 +41,58 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${site.baseUrl}/#kirill`,
   name: site.author,
-  url: site.baseUrl,
+  url: absolute('/about.html'),
+  image: absolute('/assets/profile/kirill-snezhin.png'),
+  workLocation: { '@type': 'City', name: 'Калининград' },
   jobTitle: 'Веб-дизайнер и frontend-разработчик',
   email: site.email,
   sameAs: [site.telegram, site.vk]
 };
 
+const authorRef = { '@type': 'Person', '@id': personSchema['@id'], name: site.author, url: personSchema.url };
+
+const serviceEntity = item => {
+  const url = absolute(item.href);
+  const minimum = Number(item.price.replace(/\D/g, ''));
+  if (!minimum || !item.price.startsWith('от ')) throw Error('Проверьте цену услуги ' + item.title);
+  return {
+    '@type': 'Service', '@id': url + '#service', url, name: item.title,
+    serviceType: item.title, description: item.text, provider: authorRef,
+    areaServed: [{ '@type': 'City', name: 'Калининград' }, { '@type': 'Country', name: 'Россия' }],
+    offers: {
+      '@type': 'Offer', url, description: item.price + ', итоговая смета зависит от объёма работ',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: minimum, priceCurrency: 'RUB' }
+    }
+  };
+};
+
+const catalog = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Услуги и цены',
+  '@id': absolute('/services.html#directions'),
+  itemListElement: services.map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, item: serviceEntity(item)
+  }))
+};
+
 const pageHead = ({ title, description, path, type = 'website', image = '/public/og.png', schema = [], robots = 'index, follow, max-image-preview:large' }) => {
   const canonical = absolute(path);
-  const schemas = Array.isArray(schema) ? schema : [schema];
+  const schemas = Array.isArray(schema) ? [...schema] : [schema];
+  if (!robots.includes('noindex')) {
+    const pageType = {
+      '/about.html': 'ProfilePage', '/contact.html': 'ContactPage',
+      '/services.html': 'CollectionPage', '/portfolio.html': 'CollectionPage', '/blog/': 'CollectionPage'
+    }[path] || 'WebPage';
+    const main = schemas.find(entry => ['Service', 'Article', 'BlogPosting', 'CreativeWork', 'ItemList'].includes(entry?.['@type']));
+    if (main && !main['@id']) main['@id'] = canonical + '#content';
+    if (!schemas.some(entry => entry?.['@type'] === 'WebPage')) {
+      schemas.push({
+        '@context': 'https://schema.org', '@type': pageType, '@id': canonical + '#page',
+        url: canonical, name: title, description, inLanguage: 'ru-RU',
+        isPartOf: { '@id': websiteSchema['@id'] }, author: authorRef,
+        mainEntity: path === '/about.html' ? authorRef : main ? { '@id': main['@id'] } : undefined
+      });
+    }
+  }
   return `
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -220,7 +263,7 @@ export const renderHome = () => {
       } catch {}
     </script>
     <section class="home-hero shell">
-      <div class="hero-topline"><p class="eyebrow">Дизайн и разработка сайтов для малого бизнеса</p><span>Калининград · Работаю удалённо</span></div>
+      <div class="hero-topline"><p class="eyebrow">Дизайн и разработка сайтов для малого бизнеса</p><span>Калининград · Удалённо по России</span></div>
       <h1><span>Ваши услуги.</span> <em>Глазами клиента.</em>${mark}</h1>
       <div class="hero-introduction">
         <figure class="hero-portrait">${image(portrait, { eager: true })}<figcaption><strong>Кирилл Снежин</strong><span>Дизайн и разработка</span></figcaption></figure>
@@ -277,9 +320,9 @@ export const renderHome = () => {
     ${contactCta({ title: "Пока без брифа?", text: "Пришлите ссылку на сайт или страницу в соцсетях. Напишите, о чём клиенты спрашивают чаще всего. С этого и начнём.", subject: "Сайт для моих услуг" })}`;
 
   return shell({
-    title: 'Веб-дизайнер Кирилл Снежин | Дизайн и разработка сайтов',
-    description: 'Кирилл Снежин — веб-дизайнер и frontend-разработчик. Лендинги, корпоративные сайты, интернет-магазины и UX/UI: от структуры до адаптивной разработки.',
-    path: '/', current: 'home', body, bodyClass: 'home-page', schema: [websiteSchema, personSchema]
+    title: 'Создание сайтов для малого бизнеса | Кирилл Снежин',
+    description: 'Кирилл Снежин создаёт сайты для малого бизнеса в Калининграде и удалённо по России. Лендинги от 45 000 ₽, сайты компаний от 90 000 ₽. Примеры работ, цены и сроки.',
+    path: '/', current: 'home', body, bodyClass: 'home-page', schema: [websiteSchema, personSchema, catalog]
   });
 };
 
@@ -342,12 +385,12 @@ export const renderCase = (item, index) => {
 
   const creativeSchema = {
     '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${item.title} — ${item.subtitle}`,
-    description: item.summary, creator: { '@type': 'Person', name: site.author }, dateCreated: item.year,
-    image: absolute(item.cover.src), url: absolute(path), isBasedOn: item.liveUrl
+    description: item.summary, creator: authorRef, dateCreated: item.year,
+    image: [absolute(item.story.src), absolute(item.cover.src)], url: absolute(path), isBasedOn: item.liveUrl
   };
   return shell({
     title: `${item.title} — кейс веб-дизайна | Кирилл Снежин`, description: item.summary, path,
-    current: 'portfolio', body, bodyClass: 'case-document', image: item.cover.src,
+    current: 'portfolio', body, bodyClass: 'case-document', image: item.story.src,
     schema: [creativeSchema, breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Портфолио', href: '/portfolio.html' }, { label: item.title, href: path }])]
   });
 };
@@ -361,38 +404,43 @@ export const renderServices = () => {
   ];
   const body = `
     <section class="page-hero shell">${indexLine('01', 'Услуги / дизайн и разработка')}<h1>Какой сайт<br><em>вам нужен?</em></h1><div class="page-hero-copy"><p>Для рекламы одной услуги подойдёт лендинг. Для нескольких направлений с разными ценами и примерами работ — сайт с отдельными страницами. Здесь указаны стартовые цены и сроки. Точную смету составлю, когда определим объём работ.</p><a class="button button--accent" href="${emailHref('Оценка проекта')}">Рассказать о задаче <span aria-hidden="true">↗</span></a></div></section>
-    <section class="section shell">${indexLine('02', 'Направления')} ${servicesList()}<p class="local-entry-line"><a class="text-link" href="${localPage.path}">Работаю с бизнесом в Калининграде и удалённо</a></p></section>
+    <section class="section shell" id="directions">${indexLine('02', 'Направления')} ${servicesList()}<p class="local-entry-line"><a class="text-link" href="${localPage.path}">Работаю с бизнесом в Калининграде и удалённо</a></p></section>
     <section class="section section--dark"><div class="shell">${indexLine('03', 'Формат', true)}<div class="section-heading section-heading--light"><h2>Можно сделать<br>только нужную часть.</h2><p>Если у вас уже есть разработчик или готовые макеты, не нужно начинать заново. Посмотрю, что есть, и предложу, где могу помочь.</p></div><div class="format-grid"><article><span class="mono">A</span><h3>Структура и дизайн</h3><p>Придумаю, что и в каком порядке показать, подготовлю макеты для вашего разработчика.</p></article><article><span class="mono">B</span><h3>Дизайн и разработка</h3><p>Пройду с вами от первой идеи до сайта, который можно открыть в браузере.</p></article><article><span class="mono">C</span><h3>Редизайн</h3><p>Разберусь, что стоит сохранить в нынешнем сайте и что мешает. После этого обновлю нужные части.</p></article></div></div></section>
     <section class="section shell">${indexLine('04', 'Как работаю')}<div class="section-heading"><h2>От первого вопроса<br>до готового сайта.</h2><p>Сначала разберём, откуда приходят клиенты и как они делают заказ. Затем согласуем содержание страниц и дизайн, соберём сайт и проверим его на разных экранах.</p></div>${processGrid()}</section>
     <section class="section shell">${indexLine('05', 'Вопросы')}<div class="section-heading"><h2>До начала проекта.</h2></div>${faqBlock(faqs)}</section>
     ${contactCta({ title: 'Не уверены в формате?', text: 'Это нормально. Расскажите, зачем вам сайт, а я предложу, с чего начать.', subject: 'Вопрос о формате сайта' })}`;
   return shell({
-    title: 'Услуги и цены — веб-дизайнер Кирилл Снежин',
+    title: 'Стоимость создания сайта — цены и сроки | Кирилл Снежин',
     description: 'Лендинги от 45 000 ₽, корпоративные сайты от 90 000 ₽, интернет-магазины от 150 000 ₽, UX/UI и frontend-разработка.',
     path: '/services.html', current: 'services', body,
-    schema: [personSchema, faqSchema(faqs), breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Услуги', href: '/services.html' }])]
+    schema: [personSchema, catalog, faqSchema(faqs), breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Услуги', href: '/services.html' }])]
   });
 };
 
 export const renderServicePage = item => {
   const related = getCase(item.caseSlug);
   const path = `/${item.slug}/`;
+  const service = services.find(entry => entry.href === path);
+  if (!service || item.price !== service.price) throw Error('Несогласованные данные услуги ' + path);
+  const questions = [
+    [`Сколько стоит услуга «${service.title}» и каковы сроки?`,
+      `Стоимость — ${item.price}. ${item.time.startsWith('от ') ? 'Срок — ' + item.time : 'Срок определю ' + item.time}. Итоговая смета зависит от объёма работ и готовности материалов.`],
+    ...item.faqs
+  ];
   const serviceSchema = {
-    '@context': 'https://schema.org', '@type': 'Service', name: item.eyebrow, description: item.description,
-    provider: { '@type': 'Person', name: site.author, url: site.baseUrl }, areaServed: ['Калининград', 'Россия', 'Удалённо'],
-    offers: { '@type': 'Offer', priceCurrency: 'RUB', description: `${item.price}; точная стоимость после брифа` }
+    '@context': 'https://schema.org', ...serviceEntity(service), description: item.lead
   };
   const body = `
-    <section class="page-hero service-hero shell"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/services.html">Услуги</a><span>/</span><span>${item.eyebrow}</span></nav>${indexLine('01', item.eyebrow)}<h1>${item.title}</h1><div class="page-hero-copy"><p>${item.lead}</p><a class="button button--accent" href="${emailHref('Обсуждение услуги')}">Обсудить задачу <span aria-hidden="true">↗</span></a></div><dl class="offer-strip"><div><dt>Стоимость</dt><dd>${item.price}</dd></div><div><dt>Срок</dt><dd>${item.time}</dd></div><div><dt>Формат</dt><dd>Поэтапно, с проверкой</dd></div></dl></section>
+    <section class="page-hero service-hero shell"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/services.html">Услуги</a><span>/</span><span>${item.eyebrow}</span></nav>${indexLine('01', item.eyebrow)}<h1>${item.title}</h1><div class="page-hero-copy"><p>${item.lead}</p><a class="button button--accent" href="${emailHref('Обсуждение услуги')}">Обсудить задачу <span aria-hidden="true">↗</span></a></div><dl class="offer-strip"><div><dt>Стоимость</dt><dd>${item.price}</dd></div><div><dt>Срок</dt><dd>${item.time}</dd></div><div><dt>Формат</dt><dd>Калининград и удалённо по России</dd></div></dl></section>
     <section class="section shell">${indexLine('02', 'Кому подходит')}<div class="section-heading"><h2>Когда этот формат уместен.</h2></div><div class="audience-list">${item.audience.map((label, index) => `<span><small class="mono">${String(index + 1).padStart(2, '0')}</small>${label}</span>`).join('')}</div></section>
     <section class="section section--dark"><div class="shell">${indexLine('03', 'Что входит', true)}<div class="deliverables"><div><h2>Результат работы</h2><p>${item.outcome}</p></div><ol>${item.deliverables.map((label, index) => `<li><span class="mono">${String(index + 1).padStart(2, '0')}</span>${label}</li>`).join('')}</ol></div></div></section>
     <section class="section shell">${indexLine('04', 'Как работаю')}<div class="section-heading"><h2>Как будем собирать сайт.</h2></div>${processGrid(6)}</section>
     <section class="section shell">${indexLine('05', 'Связанный кейс')}<div class="related-case">${caseCard(related, 0, 'wide')}</div></section>
-    <section class="section shell">${indexLine('06', 'FAQ')}<div class="section-heading"><h2>Частые вопросы.</h2></div>${faqBlock(item.faqs)}</section>
+    <section class="section shell">${indexLine('06', 'FAQ')}<div class="section-heading"><h2>Частые вопросы.</h2></div>${faqBlock(questions)}</section>
     ${contactCta({ title: 'Расскажите о своей идее.', text: 'Можно прислать ссылку, описание или несколько вопросов. Сначала поймём, подходит ли вам этот формат.', subject: `Вопрос: ${item.eyebrow}` })}`;
   return shell({
     title: item.metaTitle, description: item.description, path, current: 'services', body,
-    schema: [serviceSchema, faqSchema(item.faqs), breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Услуги', href: '/services.html' }, { label: item.eyebrow, href: path }])]
+    schema: [serviceSchema, faqSchema(questions), breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Услуги', href: '/services.html' }, { label: item.eyebrow, href: path }])]
   });
 };
 
@@ -403,7 +451,7 @@ export const renderLocalPage = () => {
     <section class="page-hero shell local-hero">
       <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Калининград и область</span></nav>
       <h1>Создание сайтов <br><em>в Калининграде</em></h1>
-      <div class="local-hero-bottom"><p>Я Кирилл Снежин, веб-дизайнер из Калининграда. Помогаю местному бизнесу рассказать о себе так, чтобы человеку было понятно, где вы работаете и как к вам обратиться. Встречу можно обсудить заранее, а весь проект — пройти удалённо.</p><div><a class="button button--accent" href="${emailHref('Сайт для бизнеса в Калининграде')}">Обсудить проект <span aria-hidden="true">↗</span></a><a class="text-link" href="/contact.html">Все способы связи</a></div></div>
+      <div class="local-hero-bottom"><p>Я Кирилл Снежин, веб-дизайнер из Калининграда. Помогаю местному бизнесу рассказать о себе так, чтобы человеку было понятно, где вы работаете и как к вам обратиться. В Калининграде можно заранее договориться о встрече. С заказчиками из других городов России работаю удалённо.</p><div><a class="button button--accent" href="${emailHref('Сайт для бизнеса в Калининграде')}">Обсудить проект <span aria-hidden="true">↗</span></a><a class="text-link" href="/contact.html">Все способы связи</a></div></div>
       <nav class="local-jump" aria-label="На этой странице"><a href="#local-context">Местный спрос</a><a href="#local-communication">Как общаемся</a><a href="#local-seo">Подготовка к поиску</a><a href="#local-faq">Вопросы</a></nav>
     </section>
     <section class="section shell local-section" id="local-context" aria-labelledby="local-context-title">
@@ -476,7 +524,7 @@ export const renderArticle = (article, index) => {
   const localLink = localArticleLinks[article.slug];
   const articleSchema = {
     '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.description,
-    datePublished: article.date, dateModified: '2026-09-07', articleSection: cluster.title, author: { '@type': 'Person', name: site.author, url: `${site.baseUrl}/about.html` },
+    datePublished: article.date, dateModified: '2026-09-07', articleSection: cluster.title, author: authorRef,
     publisher: { '@type': 'Person', '@id': `${site.baseUrl}/#kirill`, name: site.author },
     mainEntityOfPage: absolute(path), image: `${site.baseUrl}/public/og.png`
   };
@@ -512,14 +560,14 @@ export const renderNote = (note, index) => {
     <div class="shell note-links">${noteContext(note)}${relatedReading([next, previous], 'Ещё две мысли')}<a class="text-link" href="/blog/#notes">Все заметки</a></div>
   </article>`;
   return shell({ title: note.metaTitle, description: note.description, path, current: 'blog', body, type: 'article', schema: [
-    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: note.title, description: note.description, datePublished: note.date, dateModified: '2026-09-07', articleSection: 'Заметки', inLanguage: 'ru-RU', author: { '@type': 'Person', name: site.author, url: absolute('/about.html') }, mainEntityOfPage: absolute(path), image: absolute('/public/og.png') },
+    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: note.title, description: note.description, datePublished: note.date, dateModified: '2026-09-07', articleSection: 'Заметки', inLanguage: 'ru-RU', author: authorRef, mainEntityOfPage: absolute(path), image: absolute('/public/og.png') },
     breadcrumbSchema([{ label: 'Главная', href: '/' }, { label: 'Блог', href: '/blog/' }, { label: note.title, href: path }])
   ] });
 };
 
 export const renderContact = () => {
   const body = `
-    <section class="page-hero contact-hero shell">${indexLine('01', 'Контакты / Кирилл Снежин')}<h1>Что хотите<br><em>сделать?</em></h1><div class="page-hero-copy"><p>Не обязательно приходить с готовым заданием. Можно просто рассказать об идее. Я помогу разобраться, нужен ли здесь сайт и какой формат имеет смысл.</p></div></section>
+    <section class="page-hero contact-hero shell">${indexLine('01', 'Контакты / Кирилл Снежин')}<h1>Что хотите<br><em>сделать?</em></h1><div class="page-hero-copy"><p>Я работаю в <a class="text-link" href="${localPage.path}">Калининграде</a> и удалённо по всей России. Напишите, чем вы занимаетесь и как клиенты делают заказ. Готовое техническое задание не нужно.</p></div></section>
     <section class="section shell contact-layout">
       <section class="contact-brief" aria-labelledby="contact-brief-title">
         <p class="eyebrow">Для первого сообщения</p><h2 id="contact-brief-title">Пары предложений хватит.</h2>
