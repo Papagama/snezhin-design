@@ -1,5 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#232320"/>
-  <path fill="#F6F4EF" d="M13 13h38v10H25v7h25v21H13V41h26v-7H13z"/>
-  <path fill="#ED6B3A" d="M13 13h38v3H13z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" color="#b7441c" width="164" height="164" viewBox="-82 -82 164 164" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="favicon-shape" d="M-12 -33 L-12 -69 Q-12 -75 -6 -75
+    L6 -75 Q12 -75 12 -69
+    L12 -33 Q12 -29 14.83 -31.83 L40.31 -57.28 Q44.55 -61.52 48.79 -57.28
+    L57.28 -48.79 Q61.52 -44.55 57.28 -40.31
+    L31.82 -14.85 Q28.99 -12.02 32.99 -12.02 L69 -12 Q75 -12 75 -6
+    L75 6 Q75 12 69 12
+    L33 12 Q29 12 31.83 14.83 L57.28 40.31 Q61.52 44.55 57.28 48.79
+    L48.79 57.28 Q44.55 61.52 40.31 57.28
+    L14.85 31.82 Q12.02 28.99 12.02 32.99 L12 69 Q12 75 6 75
+    L-6 75 Q-12 75 -12 69
+    L-12 33 Q-12 29 -14.83 31.83 L-40.31 57.28 Q-44.55 61.52 -48.79 57.28
+    L-57.28 48.79 Q-61.52 44.55 -57.28 40.31
+    L-31.82 14.85 Q-28.99 12.02 -32.99 12.02 L-69 12 Q-75 12 -75 6
+    L-75 -6 Q-75 -12 -69 -12
+    L-33 -12 Q-29 -12 -31.83 -14.83 L-57.28 -40.31 Q-61.52 -44.55 -57.28 -48.79
+    L-48.79 -57.28 Q-44.55 -61.52 -40.31 -57.28
+    L-14.85 -31.82 Q-12.02 -28.99 -12.02 -32.99 Z"/>
+      <linearGradient id="favicon-side" x1="0" y1="0" x2="1" y2=".55">
+        <stop stop-color="#96310e"/><stop offset=".4" stop-color="#692008"/>
+        <stop offset=".72" stop-color="#842707"/><stop offset="1" stop-color="#aa3911"/>
+      </linearGradient>
+      <linearGradient id="favicon-rim" x1=".22" y1="0" x2=".72" y2="1">
+        <stop stop-color="#ffbb83"/><stop offset=".32" stop-color="#ef793e"/>
+        <stop offset=".65" stop-color="#ab380e"/><stop offset="1" stop-color="#6e1d04"/>
+      </linearGradient>
+      <linearGradient id="favicon-glaze" x1=".15" y1="0" x2=".7" y2="1">
+        <stop stop-color="#ffad69" stop-opacity=".56"/><stop offset=".48" stop-color="#ff803a" stop-opacity="0"/>
+        <stop offset=".65" stop-color="#8b2100" stop-opacity="0"/><stop offset="1" stop-color="#7b2005" stop-opacity=".32"/>
+      </linearGradient>
+    </defs>
+    <g transform="rotate(-10) scale(.94 .91) translate(-5 -7)">
+      <g fill="url(#favicon-side)" stroke="url(#favicon-side)" stroke-width="1">
+        <use href="#favicon-shape" x="7.700000000000001" y="14"/><use href="#favicon-shape" x="7.15" y="13"/><use href="#favicon-shape" x="6.6000000000000005" y="12"/><use href="#favicon-shape" x="6.050000000000001" y="11"/><use href="#favicon-shape" x="5.5" y="10"/><use href="#favicon-shape" x="4.95" y="9"/><use href="#favicon-shape" x="4.4" y="8"/><use href="#favicon-shape" x="3.8500000000000005" y="7"/><use href="#favicon-shape" x="3.3000000000000003" y="6"/><use href="#favicon-shape" x="2.75" y="5"/><use href="#favicon-shape" x="2.2" y="4"/><use href="#favicon-shape" x="1.6500000000000001" y="3"/><use href="#favicon-shape" x="1.1" y="2"/><use href="#favicon-shape" x="0.55" y="1"/>
+      </g>
+      <use href="#favicon-shape" fill="currentColor" stroke="url(#favicon-rim)" stroke-width="3.5"/>
+      <use href="#favicon-shape" fill="url(#favicon-glaze)"/>
+    </g>
+  </svg>

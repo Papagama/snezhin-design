@@ -116,21 +116,24 @@ const pageHead = ({ title, description, path, type = 'website', image = '/public
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(absolute(image))}">
   <meta name="theme-color" content="#F6F4EF">
-  <link rel="icon" href="/public/favicon.svg?v=20260906-jura" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=20260906-jura">
+  <link rel="alternate icon" href="/public/favicon.ico?v=20261220-star" type="image/x-icon">
+  <link rel="icon" href="/public/favicon.svg?v=20261220-star" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=20261220-star">
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jura-semibold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20261220-legal${path === '/' ? '-star3d' : ''}">
+  <link rel="stylesheet" href="/site.css?v=20261220-star">
   ${schemas.filter(Boolean).map(item => `<script type="application/ld+json">${json(item)}</script>`).join('\n  ')}
   <script src="/site.js?v=20261220-intro" defer></script>`;
 };
+
+const brandSymbol = '<img class="brand-symbol" src="/public/favicon.svg?v=20261220-star" width="35" height="35" alt="">';
 
 const header = current => `
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="snezhin.design — главная"><span class="brand-symbol" aria-hidden="true">S</span>snezhin<span class="brand-domain">.design</span></a>
+      <a class="brand" href="/" aria-label="snezhin.design — главная">${brandSymbol}snezhin<span class="brand-domain">.design</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -152,7 +155,7 @@ const footer = () => `
       </div>
       <div class="footer-grid">
         <div>
-          <a class="brand brand--light" href="/">snezhin.design</a>
+          <a class="brand brand--light" href="/">${brandSymbol}snezhin.design</a>
           <p>Придумываю дизайн и собираю сайты. Если пока непонятно, с чего начать, можно просто написать.</p>
         </div>
         <nav aria-label="Навигация в подвале">
